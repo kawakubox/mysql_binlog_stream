@@ -28,7 +28,7 @@ module MysqlBinlogStream
     # @return [void]
     def run
       optparser.parse(@args)
-      return unless valid_option
+      return unless valid_option?
 
       enter_password
       MysqlBinlogStream::Stream.new(generate_config).each do |event|
@@ -92,8 +92,8 @@ module MysqlBinlogStream
       end
     end
 
-    # @return [void]
-    def valid_option
+    # @return [Boolean]
+    def valid_option?
       return true unless @option[:user].nil?
 
       $stdout.puts(@parser.help)

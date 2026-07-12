@@ -23,7 +23,7 @@ RSpec.describe MysqlBinlogStream::Stream do
     subject(:row_image) { JSON.parse(io.tap(&:rewind).read, symbolize_names: true) }
 
     before do
-      sql_executor.execute('INSERT INTO messages (content) VALUES ("hello");')
+      sql_executor.execute('INSERT INTO chat.messages (content) VALUES ("hello");')
       stream.each do |row_image| # rubocop:todo Lint/UnreachableLoop
         io.tap(&:rewind).write(JSON.generate(row_image.to_h))
         break
@@ -34,6 +34,7 @@ RSpec.describe MysqlBinlogStream::Stream do
       expect(row_image[:metadata][:db]).to eq 'chat'
       expect(row_image[:metadata][:table]).to eq 'messages'
       expect(row_image[:metadata][:operation]).to eq 'insert'
+      expect(row_image[:data].keys).to contain_exactly(:id, :content, :created_at, :updated_at)
     end
   end
 end

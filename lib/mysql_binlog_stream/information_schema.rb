@@ -42,9 +42,10 @@ module MysqlBinlogStream
       condition = [
         @config.database.nil? ? nil : "table_schema = \"#{@config.database}\"",
         @config.tables.empty? ? nil : "table_name in (#{@config.tables.map { |table| "\"#{table}\"" }.join(', ')})"
-      ].compact.join('AND ')
+      ].compact.join(' AND ')
       [
-        'SELECT table_schema, table_name, column_name FROM information_schema.columns',
+        'SELECT table_schema AS table_schema, table_name AS table_name, column_name AS column_name ' \
+        'FROM information_schema.columns',
         condition.empty? ? nil : "WHERE #{condition}"
       ].compact.join(' ')
     end

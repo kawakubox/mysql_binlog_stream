@@ -46,7 +46,8 @@ module MysqlBinlogStream
       [
         'SELECT table_schema AS table_schema, table_name AS table_name, column_name AS column_name ' \
         'FROM information_schema.columns',
-        condition.empty? ? nil : "WHERE #{condition}"
+        condition.empty? ? nil : "WHERE #{condition}",
+        'ORDER BY table_schema, table_name, ordinal_position'
       ].compact.join(' ')
     end
   end
